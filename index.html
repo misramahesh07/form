@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Begging Portal</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #333;
+}
+
+header {
+  background: #dce8f5;
+  padding: 35px 8%;
+  border-bottom: 1px solid #c6d5e6;
+}
+
+header h1 {
+  color: #75452d;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #75452d;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 55px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.progress {
+  width: 100%;
+  height: 7px;
+  background: #e5e5e5;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #6389b5;
+  transition: 0.3s;
+}
+
+.step h2 {
+  color: #75452d;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.step p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #6389b5;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 12px;
+}
+
+button {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.next {
+  background: #6389b5;
+  color: white;
+  margin-left: auto;
+}
+
+.back {
+  background: #eee;
+  color: #444;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.hidden {
+  display: none;
+}
+
+.success {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.success h2 {
+  color: #75452d;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.success p {
+  color: #666;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 28px 6%;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    margin: 25px 15px;
+    padding: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💸 Begging Portal</h1>
+  <p>Submit your new begging request here.</p>
+</header>
+
+<div class="container">
+
+  <div id="formArea">
+
+    <div class="top">
+      <span>Application Form</span>
+      <span id="stepCount">Step 1 of 6</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="beggingForm">
+
+      <div class="step">
+        <h2>01. Personal Information</h2>
+        <p>First, tell us who is begging today. 😂</p>
+        <input name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="step hidden">
+        <h2>02. Email Address</h2>
+        <p>Where should we send your rejection letter?</p>
+        <input name="email" type="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="step hidden">
+        <h2>03. Contact Information</h2>
+        <p>We may call you to ask why you are broke.</p>
+        <input name="phone" type="tel" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="step hidden">
+        <h2>04. Fake Account Number</h2>
+        <p>For comedy purposes only. Enter fictional digits.</p>
+        <input name="account" placeholder="Example: 000000000000" required>
+      </div>
+
+      <div class="step hidden">
+        <h2>05. Fake Routing Number</h2>
+        <p>Enter fictional digits only. No real banking details!</p>
+        <input name="routing" placeholder="Example: 000000000" required>
+      </div>
+
+      <div class="step hidden">
+        <h2>06. Begging Amount</h2>
+        <p>How much money are you planning to beg for? 🤣</p>
+        <input name="amount" type="number" min="1" placeholder="Enter amount (₹)" required>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="back hidden" id="backBtn">← Back</button>
+        <button type="button" class="next" id="nextBtn">Next →</button>
+        <button type="submit" class="next hidden" id="submitBtn">Submit Request 🙏</button>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="success hidden" id="successPage">
+    <h2>😂 Request Received!</h2>
+    <p>
+      Congratulations! Your begging application has been submitted.<br><br>
+      Our Department of Broke People will review your request.<br><br>
+      <strong>Unfortunately, your chances of receiving money are 0.01%.</strong>
+      <br><br>
+      Thank you for begging with us! 💸
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Begging Portal | Department of Broke People 😂
+  <br>Comedy website only. Do not enter real banking details.
+</footer>
+
+<script>
+const form = document.getElementById("beggingForm");
+const steps = document.querySelectorAll(".step");
+const nextBtn = document.getElementById("nextBtn");
+const backBtn = document.getElementById("backBtn");
+const submitBtn = document.getElementById("submitBtn");
+const progressBar = document.getElementById("progressBar");
+const stepCount = document.getElementById("stepCount");
+
+let currentStep = 0;
+
+function showStep() {
+  steps.forEach((step, index) => {
+    step.classList.toggle("hidden", index !== currentStep);
+  });
+
+  stepCount.textContent = `Step ${currentStep + 1} of ${steps.length}`;
+  progressBar.style.width =
+    ((currentStep + 1) / steps.length * 100) + "%";
+
+  backBtn.classList.toggle("hidden", currentStep === 0);
+  nextBtn.classList.toggle("hidden", currentStep === steps.length - 1);
+  submitBtn.classList.toggle("hidden", currentStep !== steps.length - 1);
+}
+
+nextBtn.addEventListener("click", () => {
+  const input = steps[currentStep].querySelector("input");
+
+  if (!input.reportValidity()) return;
+
+  currentStep++;
+  showStep();
+});
+
+backBtn.addEventListener("click", () => {
+  currentStep--;
+  showStep();
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  // Demo storage: submissions stay in this browser only.
+  const submissions = JSON.parse(
+    localStorage.getItem("beggingRequests") || "[]"
+  );
+
+  submissions.push({
+    ...data,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("beggingRequests", JSON.stringify(submissions));
+
+  document.getElementById("formArea").classList.add("hidden");
+  document.getElementById("successPage").classList.remove("hidden");
+});
+
+showStep();
+</script>
+
+</body>
+</html>
