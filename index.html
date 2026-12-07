@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prank Financial Help Portal</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --brand:#0b5cff; --brand-dark:#0842b8; --bg:#eef2f7;
+    --good:#0f9d58; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex; flex-direction:column; align-items:center; padding:0 16px 48px;
+  }
+  .prank-strip{
+    width:100%; background:#111827; color:#fde68a; text-align:center;
+    font-size:13px; font-weight:600; letter-spacing:.02em; padding:10px 16px;
+  }
+  .card{
+    width:100%; max-width:560px; background:#fff; border-radius:18px;
+    box-shadow:0 18px 40px -18px rgba(15,23,42,.35);
+    padding:28px 26px 30px; margin-top:26px; border:1px solid var(--line);
+  }
+  .logo{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px;
+    font-weight:700; color:var(--brand); background:#e8f0ff;
+    padding:6px 12px; border-radius:999px; letter-spacing:.04em;
+  }
+  h1{font-size:1.5rem; line-height:1.25; margin:16px 0 4px; letter-spacing:-.01em}
+  .sub{margin:0 0 18px; color:var(--muted); font-size:1rem}
+  .notice{
+    background:#fff7ed; border:1px solid #fed7aa; color:#9a3412;
+    font-size:.82rem; line-height:1.45; padding:10px 12px;
+    border-radius:10px; margin:0 0 18px;
+  }
+  .row{display:flex; gap:12px}
+  .row > *{flex:1; min-width:0}
+  .field{margin-bottom:14px}
+  label{display:block; font-size:.8rem; font-weight:600; margin-bottom:6px; color:#334155}
+  .hint{font-size:.72rem; color:var(--muted); font-weight:500}
+  input{
+    width:100%; padding:11px 13px; border:1px solid #cbd5e1; border-radius:10px;
+    font-size:.95rem; font-family:inherit; color:var(--ink); background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus{
+    outline:none; border-color:var(--brand);
+    box-shadow:0 0 0 3px rgba(11,92,255,.15);
+  }
+  input::placeholder{color:#9aa7b8}
+  .mini-btn{
+    background:none; border:none; padding:0; margin:6px 0 0; cursor:pointer;
+    color:var(--brand); font-size:.75rem; font-weight:600; font-family:inherit;
+    text-decoration:underline;
+  }
+  .btn{
+    width:100%; margin-top:8px; padding:13px 18px; border:none; border-radius:11px;
+    background:var(--brand); color:#fff; font-size:.98rem; font-weight:700;
+    font-family:inherit; cursor:pointer; transition:background .15s, transform .06s;
+  }
+  .btn:hover{background:var(--brand-dark)}
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:#fff; color:var(--brand); border:1px solid #c7d8ff}
+  .btn.secondary:hover{background:#f4f8ff}
+  .fineprint{font-size:.72rem; color:var(--muted); text-align:center; margin:14px 0 0; line-height:1.5}
+  h2{font-size:1.05rem; margin:0 0 6px; letter-spacing:.02em; text-transform:uppercase; color:var(--muted)}
+  .amount{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:2.2rem; font-weight:800; letter-spacing:-.02em; margin:0 0 6px;
+    color:var(--ink);
+  }
+  .amount.big{font-size:2.6rem; color:var(--good)}
+  .status{
+    display:inline-block; font-size:.78rem; font-weight:700; padding:5px 11px;
+    border-radius:999px; background:#e7f7ee; color:#0b7a43; margin-bottom:14px;
+  }
+  .status.check{background:#e7f7ee; color:#0b7a43}
+  .prank-box{
+    margin-top:16px; padding:18px; border-radius:14px; text-align:center;
+    background:#fffbeb; border:2px dashed var(--warn); color:#78350f;
+  }
+  .prank-box .emoji{font-size:2.2rem; display:block; margin-bottom:6px; line-height:1}
+  .prank-box strong{display:block; font-size:1.05rem; margin-bottom:6px; color:#92400e}
+  .prank-box p{margin:0; font-size:.88rem; line-height:1.55}
+  .divider{height:1px; background:var(--line); margin:20px 0}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="prank-strip">🎭 PRANK SITE — nothing is submitted, sent, or stored</div>
+
+<main class="card">
+  <span class="logo">🏦 PRANK FINANCIAL HELP PORTAL</span>
+  <h1>Prank Financial Help Portal</h1>
+  <p class="sub">Get Instant Prank Balance</p>
+
+  <!-- STEP 1: the form -->
+  <section id="step1">
+    <p class="notice">
+      <strong>Joke form.</strong> Do not enter real information — especially not real
+      bank or card details. Nothing you type here is read, sent, or saved.
+    </p>
+
+    <form id="prankForm" autocomplete="off">
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" placeholder="Alex" required />
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Prankster" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone Number <span class="hint">(fake)</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="555-0100" required />
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="hint">(fake)</span></label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address <span class="hint">(fake)</span></label>
+        <input id="address" name="address" type="text" placeholder="123 Imaginary Lane" required />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="account">Account Number <span class="hint">(dummy)</span></label>
+          <input id="account" name="account" type="text" inputmode="numeric"
+                 placeholder="0000000000" maxlength="12" required />
+        </div>
+        <div class="field">
+          <label for="routing">Routing Number <span class="hint">(dummy)</span></label>
+          <input id="routing" name="routing" type="text" inputmode="numeric"
+                 placeholder="000000000" maxlength="9" required />
+        </div>
+      </div>
+      <button type="button" class="mini-btn" id="fakeFill">Fill with fake numbers</button>
+
+      <div class="field" style="margin-top:14px">
+        <label for="bankName">Bank Name <span class="hint">(made up)</span></label>
+        <input id="bankName" name="bankName" type="text" placeholder="Bank of Nowhere" required />
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">Get My Instant Prank Balance</button>
+
+      <p class="fineprint">
+        By clicking, you agree to absolutely nothing. This form has no backend
+        and cannot send data anywhere.
+      </p>
+    </form>
+  </section>
+
+  <!-- STEP 2: success + Support Amount 1 -->
+  <section id="step2" hidden>
+    <span class="status check">✓ Submission received (not really)</span>
+    <h2>Support Amount 1</h2>
+    <div class="amount">$1,000.00</div>
+    <p class="fineprint" style="text-align:left; margin:0 0 18px">
+      Status: <strong>Approved</strong> — pending imaginary verification by a
+      team of highly fictional specialists.
+    </p>
+    <button class="btn" id="nextBtn">Unlock Support Amount 2 →</button>
+  </section>
+
+  <!-- STEP 3: Support Amount 2 + the prank reveal -->
+  <section id="step3" hidden>
+    <h2>Support Amount 2</h2>
+    <div class="amount big">$1,000,000.00</div>
+    <p class="fineprint" style="text-align:left; margin:0 0 4px">
+      Instant Prank Balance: <strong>unlocked</strong>. Congratulations, probably.
+    </p>
+
+    <div class="prank-box">
+      <span class="emoji">⚠️</span>
+      <strong>Gotcha! This whole thing was a prank.</strong>
+      <p>
+        There is no balance, no support amount, and no bank. Nothing you typed was
+        read, sent, stored, or seen by anyone. If you entered real details —
+        don’t worry, they never left this page — but maybe don’t do that on
+        random forms. 😄
+      </p>
+    </div>
+
+    <div class="divider"></div>
+    <button class="btn secondary" id="resetBtn">Start over</button>
+  </section>
+</main>
+
+<script>
+  // NOTE: this script never reads any input value.
+  // It only shows/hides sections, so no data is collected at all.
+
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+  const form  = document.getElementById('prankForm');
+
+  function show(section) {
+    [step1, step2, step3].forEach(s => { s.hidden = (s !== section); });
+    section.querySelector('h2, h1')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // No values are read or transmitted.
+    show(step2);
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', () => show(step3));
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    form.reset();
+    show(step1);
+  });
+
+  // Fills the dummy account/routing fields with obviously fake numbers.
+  document.getElementById('fakeFill').addEventListener('click', () => {
+    document.getElementById('account').value = '0000000000';
+    document.getElementById('routing').value = '000000000';
+  });
+</script>
+</body>
+</html>
