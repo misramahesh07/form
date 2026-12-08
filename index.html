@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Group Membership form</title>
+<style>
+  :root{
+    --page-a:#f8fbff;      /* very light blue-white page */
+    --page-b:#e9f1fd;
+    --card:#dfeafc;        /* form body: a bit more blue */
+    --card-line:#c6d9f4;
+    --ink:#12233a;
+    --muted:#5b7291;
+    --accent:#2f6fd0;
+    --accent-d:#2559a8;
+    --err:#c62b3b;
+    --ok:#1f8a52;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--page-a) 0%,var(--page-b) 100%);
+    display:flex; flex-direction:column;
+    padding:20px clamp(14px,4vw,40px);
+  }
+  /* ---- title in the top-left corner ---- */
+  .brand{ text-align:left; }
+  .brand h1{ margin:0; font-size:clamp(1.05rem,2.6vw,1.3rem); font-weight:700; }
+  .brand p{ margin:4px 0 0; font-size:.88rem; color:var(--muted); }
+
+  main{ flex:1; display:flex; align-items:center; justify-content:center; padding:28px 0; }
+  .card{
+    width:100%; max-width:440px;
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:18px;
+    padding:26px 24px 22px;
+    box-shadow:0 12px 32px rgba(47,111,208,.12);
+  }
+  .progress{
+    display:flex; justify-content:space-between;
+    font-size:.72rem; letter-spacing:.6px; text-transform:uppercase;
+    color:var(--muted); margin-bottom:8px;
+  }
+  .bar{ height:5px; border-radius:99px; background:#c9dcf6; overflow:hidden; margin-bottom:22px; }
+  .bar i{ display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s ease; }
+  .q{ margin:0 0 10px; font-size:1.05rem; font-weight:650; }
+  .hint{ margin:0 0 10px; font-size:.8rem; color:var(--muted); }
+  input{
+    width:100%; padding:13px 14px; font:inherit; font-size:1rem; color:var(--ink);
+    background:#fff; border:1px solid #b9cfe8; border-radius:12px; outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,111,208,.18); }
+  input.invalid{ border-color:var(--err); }
+  .err{ min-height:18px; margin:8px 0 0; font-size:.82rem; color:var(--err); }
+  .actions{ display:flex; gap:10px; margin-top:16px; }
+  button{
+    font:inherit; font-size:.95rem; font-weight:600; cursor:pointer;
+    border:1px solid transparent; border-radius:12px; padding:12px 20px;
+    transition:background .15s, transform .05s;
+  }
+  button:active{ transform:translateY(1px); }
+  .primary{ flex:1; background:var(--accent); color:#fff; }
+  .primary:hover{ background:var(--accent-d); }
+  .primary:disabled{ opacity:.6; cursor:not-allowed; }
+  .ghost{ background:transparent; border-color:#b9cfe8; color:var(--muted); }
+  .ghost:hover{ background:#fff; }
+
+  .thanks{ text-align:center; padding:4px 0; }
+  .tick{
+    width:56px; height:56px; margin:0 auto 14px; border-radius:50%;
+    background:#dff3e6; color:var(--ok); display:grid; place-items:center;
+    font-size:1.5rem; font-weight:700;
+  }
+  .thanks h2{ margin:0 0 6px; font-size:1.15rem; }
+  .thanks p{ margin:0 0 20px; font-size:.9rem; color:var(--muted); }
+  .thanks .primary{ width:100%; }
+  .small-link{ margin-top:14px; padding:0; border:none; background:none; color:var(--muted); font-size:.8rem; text-decoration:underline; }
+</style>
+</head>
+<body>
+  <header class="brand">
+    <h1>My Group Membership form</h1>
+    <p>Join Now for fun</p>
+  </header>
+
+  <main>
+    <div class="card"><div id="view"></div></div>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+
+  const API = '/.netlify/functions/submit';
+
+  /* ---------- the 7 fields, in order, with their rules ---------- */
+  const FIELDS = [
+    {
+      key:'name', label:'What is your full name?', type:'text',
+      placeholder:'e.g. Anita Sharma', autocomplete:'name', maxlength:60,
+      validate: v => v.length >= 2 ? true : 'Please enter your name (at least 2 characters).'
+    },
+    {
+      key:'email', label:'What is your email address?', type:'email',
+      placeholder:'you@example.com', autocomplete:'email', maxlength:80,
+      validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? true : 'Please enter a valid email address.'
+    },
+    {
+      key:'phone', label:'What is your phone number?', type:'tel',
+      placeholder:'e.g. 98765 43210', autocomplete:'tel', maxlength:20,
+      filter: v => v.replace(/[^\d+\-()\s]/g, ''),
+      validate: v => {
+        const n = (v.match(/\d/g) || []).length;
+        return (n >= 7 && n <= 15) ? true : 'Please enter a valid phone number (7 to 15 digits).';
+      }
+    },
+    {
+      key:'ref1', label:'Ref Number 1', hint:'Numbers only — 6 to 16 digits.',
+      type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:16,
+      filter: v => v.replace(/\D/g, ''),
+      validate: v => /^\d{6,16}$/.test(v) ? true : 'Ref 1 must be 6 to 16 digits, numbers only.'
+    },
+    {
+      key:'ref2', label:'Ref Number 2', hint:'Numbers only — exactly 9 digits.',
+      type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:9,
+      filter: v => v.replace(/\D/g, ''),
+      validate: v => /^\d{9}$/.test(v) ? true : 'Ref 2 must be exactly 9 digits, numbers only.'
+    },
+    {
+      key:'ref3', label:'Ref Number 3', hint:'Letters and numbers only.',
+      type:'text', placeholder:'e.g. ABC123xy', maxlength:20,
+      filter: v => v.replace(/[^A-Za-z0-9]/g, ''),
+      validate: v => /^[A-Za-z0-9]{1,20}$/.test(v) ? true : 'Ref 3 can contain letters and numbers only (1 to 20 characters).'
+    },
+    {
+      key:'enroll', label:'Enroll ID', hint:'Numbers only — maximum 4 digits.',
+      type:'text', placeholder:'e.g. 1234', inputmode:'numeric', maxlength:4,
+      filter: v => v.replace(/\D/g, ''),
+      validate: v => /^\d{1,4}$/.test(v) ? true : 'Enroll ID must be 1 to 4 digits, numbers only.'
+    }
+  ];
+
+  const data = { name:'', email:'', phone:'', ref1:'', ref2:'', ref3:'', enroll:'' };
+  let step = 0;
+  const view = document.getElementById('view');
+
+  function attrs(f) {
+    let a = 'type="' + f.type + '"';
+    if (f.inputmode)    a += ' inputmode="' + f.inputmode + '"';
+    if (f.autocomplete) a += ' autocomplete="' + f.autocomplete + '"';
+    if (f.maxlength)    a += ' maxlength="' + f.maxlength + '"';
+    if (f.placeholder)  a += ' placeholder="' + f.placeholder + '"';
+    return a;
+  }
+
+  /* ---------- one field per page ---------- */
+  function renderStep() {
+    const f = FIELDS[step];
+    const pct = Math.round(((step + 1) / FIELDS.length) * 100);
+
+    view.innerHTML =
+      '<div class="progress"><span>Step ' + (step + 1) + ' of ' + FIELDS.length + '</span><span>' + pct + '%</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<h2 class="q">' + f.label + '</h2>' +
+      (f.hint ? '<p class="hint">' + f.hint + '</p>' : '') +
+      '<input id="field" ' + attrs(f) + ' />' +
+      '<p class="err" id="err"></p>' +
+      '<div class="actions">' +
+        (step > 0 ? '<button type="button" class="ghost" id="back">Back</button>' : '') +
+        '<button type="button" class="primary" id="next">' +
+          (step === FIELDS.length - 1 ? 'Submit' : 'Next') +
+        '</button>' +
+      '</div>';
+
+    const input = document.getElementById('field');
+    input.value = data[f.key] || '';
+
+    input.addEventListener('input', function () {
+      if (f.filter) {
+        const cleaned = f.filter(input.value);
+        if (cleaned !== input.value) input.value = cleaned;
+      }
+      data[f.key] = input.value;
+      input.classList.remove('invalid');
+      document.getElementById('err').textContent = '';
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); advance(); }
+    });
+
+    document.getElementById('next').addEventListener('click', advance);
+    const back = document.getElementById('back');
+    if (back) back.addEventListener('click', function () { step--; renderStep(); });
+
+    input.focus();
+  }
+
+  function advance() {
+    const f = FIELDS[step];
+    const input = document.getElementById('field');
+    const value = input.value.trim();
+    data[f.key] = value;
+
+    const result = f.validate(value);
+    if (result !== true) {
+      input.classList.add('invalid');
+      document.getElementById('err').textContent = result;
+      input.focus();
+      return;
+    }
+
+    if (step < FIELDS.length - 1) {
+      step++;
+      renderStep();
+    } else {
+      send({ type:'New', name:data.name, email:data.email, phone:data.phone,
+             ref1:data.ref1, ref2:data.ref2, ref3:data.ref3, enroll:data.enroll });
+    }
+  }
+
+  /* ---------- thank you page ---------- */
+  function renderThanks() {
+    view.innerHTML =
+      '<div class="thanks">' +
+        '<div class="tick">&#10003;</div>' +
+        '<h2>Thank you!</h2>' +
+        '<p>Your details have been submitted successfully.</p>' +
+        '<button type="button" class="primary" id="again">Submit for new</button>' +
+        '<br /><button type="button" class="small-link" id="restart">Fill the full form again</button>' +
+      '</div>';
+
+    document.getElementById('again').addEventListener('click', renderRepeat);
+    document.getElementById('restart').addEventListener('click', function () {
+      step = 0;
+      Object.keys(data).forEach(function (k) { data[k] = ''; });
+      renderStep();
+    });
+  }
+
+  /* ---------- "Submit for new": only the Enroll ID is asked ---------- */
+  function renderRepeat() {
+    view.innerHTML =
+      '<div class="progress"><span>Quick entry</span><span>Enroll ID</span></div>' +
+      '<div class="bar"><i style="width:100%"></i></div>' +
+      '<h2 class="q">Enroll ID</h2>' +
+      '<p class="hint">Just your Enroll ID this time — 1 to 4 digits.</p>' +
+      '<input id="field" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" />' +
+      '<p class="err" id="err"></p>' +
+      '<div class="actions"><button type="button" class="primary" id="next">Submit</button></div>';
+
+    const input = document.getElementById('field');
+    input.focus();
+
+    input.addEventListener('input', function () {
+      const cleaned = input.value.replace(/\D/g, '');
+      if (cleaned !== input.value) input.value = cleaned;
+      input.classList.remove('invalid');
+      document.getElementById('err').textContent = '';
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); doRepeat(); }
+    });
+
+    document.getElementById('next').addEventListener('click', doRepeat);
+
+    function doRepeat() {
+      const v = input.value.trim();
+      if (!/^\d{1,4}$/.test(v)) {
+        input.classList.add('invalid');
+        document.getElementById('err').textContent = 'Enroll ID must be 1 to 4 digits, numbers only.';
+        input.focus();
+        return;
+      }
+      send({ type:'Repeat', enroll: v });
+    }
+  }
+
+  /* ---------- send to Netlify function ---------- */
+  async function send(payload) {
+    const btn = document.getElementById('next');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    try {
+      const res = await fetch(API, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'Server error');
+      renderThanks();
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
+      const el = document.getElementById('err');
+      if (el) el.textContent = 'Could not send. Please check your connection and try again.';
+    }
+  }
+
+  renderStep();
+})();
+</script>
+</body>
+</html>
