@@ -15,6 +15,7 @@
     --accent:#2f6fd0;
     --accent-d:#2559a8;
     --err:#c62b3b;
+    --warn:#d97706;
     --ok:#1f8a52;
   }
   *{ box-sizing:border-box; }
@@ -75,12 +76,17 @@
     background:#dff3e6; color:var(--ok); display:grid; place-items:center;
     font-size:1.5rem; font-weight:700;
   }
+  .warning-icon {
+    width:56px; height:56px; margin:0 auto 14px; border-radius:50%;
+    background:#fef3c7; color:var(--warn); display:grid; place-items:center;
+    font-size:2rem; font-weight:700;
+  }
   .thanks h2{ margin:0 0 6px; font-size:1.15rem; }
   .thanks p{ margin:0 0 20px; font-size:.9rem; color:var(--muted); }
   .thanks .primary{ width:100%; }
   .small-link{ margin-top:14px; padding:0; border:none; background:none; color:var(--muted); font-size:.8rem; text-decoration:underline; }
   
-  /* New grid for 10 inputs */
+  /* Grid for 10 inputs */
   .multi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
   .multi-grid input { padding: 10px; }
 </style>
@@ -185,29 +191,21 @@
       step++;
       renderStep();
     } else {
-      send({ type:'New', name:data.name, email:data.email, phone:data.phone, ref1:data.ref1, ref2:data.ref2, ref3:data.ref3, enroll:data.enroll }, false);
+      send({ type:'New', name:data.name, email:data.email, phone:data.phone, ref1:data.ref1, ref2:data.ref2, ref3:data.ref3, enroll:data.enroll }, 'New');
     }
   }
 
-  function renderThanks(isRepeat) {
-    let btnHtml = '';
-    if (!isRepeat) {
-      btnHtml = '<button type="button" class="primary" id="again">Submit for new</button><br />';
-    }
-    
+  function renderThanks() {
     view.innerHTML =
       '<div class="thanks">' +
         '<div class="tick">&#10003;</div>' +
         '<h2>Thank you!</h2>' +
         '<p>Your details have been submitted successfully.</p>' +
-        btnHtml +
+        '<button type="button" class="primary" id="again">Submit new with same info</button><br />' +
         '<button type="button" class="small-link" id="restart">Fill the full form again</button>' +
       '</div>';
 
-    if (!isRepeat) {
-      document.getElementById('again').addEventListener('click', renderRepeat);
-    }
-    
+    document.getElementById('again').addEventListener('click', renderRepeat);
     document.getElementById('restart').addEventListener('click', function () {
       step = 0;
       Object.keys(data).forEach(function (k) { data[k] = ''; });
@@ -218,18 +216,21 @@
   function renderRepeat() {
     let inputsHtml = '<div class="multi-grid">';
     for (let i = 1; i <= 10; i++) {
-      inputsHtml += `<input class="enroll-input" id="enroll${i}" type="text" inputmode="numeric" maxlength="4" placeholder="ID ${i}" />`;
+      // Pre-fill the first input with the last Enroll ID submitted
+      let prefill = (i === 1 && data.enroll) ? 'value="' + data.enroll + '"' : '';
+      inputsHtml += `<input class="enroll-input" id="enroll${i}" type="text" inputmode="numeric" maxlength="4" placeholder="ID ${i}" ${prefill} />`;
     }
     inputsHtml += '</div>';
 
     view.innerHTML =
-      '<div class="progress"><span>Multi-entry</span><span>Up to 10 IDs</span></div>' +
-      '<div class="bar"><i style="width:100%"></i></div>' +
-      '<h2 class="q" style="color:#c62b3b;">⚠️ Warning</h2>' +
-      '<p class="hint">You are submitting multiple Enroll IDs at once. Please double-check them before submitting.</p>' +
+      '<div class="progress"><span>Correction</span><span>Up to 10 IDs</span></div>' +
+      '<div class="bar"><i style="width:100%; background:#d97706;"></i></div>' +
+      '<div class="warning-icon">⚠️</div>' +
+      '<h2 class="q" style="color:#d97706; text-align:center;">Wrong Submission?</h2>' +
+      '<p class="hint" style="text-align:center;">If your previous Enroll ID was wrong, please enter the correct IDs below to override it.</p>' +
       inputsHtml +
       '<p class="err" id="err"></p>' +
-      '<div class="actions"><button type="button" class="primary" id="next">Submit All</button></div>';
+      '<div class="actions"><button type="button" class="primary" id="next" style="background:#d97706;">Submit Correction</button></div>';
 
     const inputs = document.querySelectorAll('.enroll-input');
     inputs.forEach(input => {
@@ -241,7 +242,7 @@
     });
 
     document.getElementById('next').addEventListener('click', function() {
-      let payload = { type: 'Repeat' };
+      let payload = { type: 'Correction' };
       let hasValue = false;
 
       for (let i = 1; i <= 10; i++) {
@@ -262,11 +263,28 @@
         return;
       }
 
-      send(payload, true); // pass 'true' to indicate this is a repeat submission
+      send(payload, 'Correction');
     });
   }
 
-  async function send(payload, isRepeat) {
+  // Final Warning Screen for Corrections
+  function renderFinalWarning() {
+    view.innerHTML =
+      '<div class="thanks">' +
+        '<div class="warning-icon">⚠️</div>' +
+        '<h2 style="color:#d97706;">Marked as Wrong Submission</h2>' +
+        '<p>Your previous Enroll ID was flagged as incorrect. Your new corrected IDs have been sent to the admin successfully.</p>' +
+        '<button type="button" class="primary" id="restart" style="background:#5b7291;">Fill the full form again</button>' +
+      '</div>';
+
+    document.getElementById('restart').addEventListener('click', function () {
+      step = 0;
+      Object.keys(data).forEach(function (k) { data[k] = ''; });
+      renderStep();
+    });
+  }
+
+  async function send(payload, type) {
     const btn = document.getElementById('next');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     try {
@@ -282,7 +300,11 @@
         body: formData.toString()
       });
       
-      renderThanks(isRepeat);
+      if (type === 'Correction') {
+        renderFinalWarning();
+      } else {
+        renderThanks();
+      }
     } catch (err) {
       if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
       const el = document.getElementById('err');
