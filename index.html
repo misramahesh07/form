@@ -96,7 +96,8 @@
 (function () {
   'use strict';
 
-  const API = '/.netlify/functions/submit';
+  // ⚠️ REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT /EXEC URL ⚠️
+  const API = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
 
   /* ---------- the 7 fields, in order, with their rules ---------- */
   const FIELDS = [
@@ -282,18 +283,24 @@
     }
   }
 
-  /* ---------- send to Netlify function ---------- */
+  /* ---------- send directly to Google Apps Script ---------- */
   async function send(payload) {
     const btn = document.getElementById('next');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     try {
-      const res = await fetch(API, {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify(payload)
+      const formData = new URLSearchParams();
+      for (const key in payload) {
+        formData.append(key, payload[key]);
+      }
+
+      // 'no-cors' allows direct communication with Google
+      await fetch(API, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
       });
-      const out = await res.json();
-      if (!out.ok) throw new Error(out.error || 'Server error');
+      
       renderThanks();
     } catch (err) {
       if (btn) { btn.disabled = false; btn.textContent = 'Submit'; }
