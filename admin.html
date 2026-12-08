@@ -43,30 +43,37 @@
 
 <script>
 (function () {
-  // ⚠️ REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT /EXEC URL ⚠️
+  // ⚠️ PASTE YOUR NEW /EXEC URL HERE ⚠️
   const GOOGLE_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
 
   const pw = document.getElementById('password');
   const msg = document.getElementById('msg');
   const results = document.getElementById('results');
 
-  async function load() {
+  function load() {
     msg.textContent = 'Loading…';
-    try {
-      const res = await fetch(GOOGLE_URL + '?password=' + encodeURIComponent(pw.value));
-      const out = await res.json();
-      if (!out.ok) {
+    results.hidden = true;
+    
+    const callbackName = 'gscript_cb_' + Date.now();
+    const script = document.createElement('script');
+    script.src = GOOGLE_URL + '?password=' + encodeURIComponent(pw.value) + '&callback=' + callbackName;
+    
+    window[callbackName] = function(data) {
+      document.body.removeChild(script);
+      delete window[callbackName];
+      
+      if (!data.ok) {
         msg.textContent = 'Wrong password or an error occurred.';
-        results.hidden = true;
         return;
       }
+      
       msg.textContent = '';
       results.hidden = false;
-
-      const rows = out.rows || [];
+      
+      const rows = data.rows || [];
       const head = rows[0] || [];
-      const body = rows.slice(1).reverse(); // newest first
-
+      const body = rows.slice(1).reverse();
+      
       const headRow = document.getElementById('head');
       headRow.innerHTML = '';
       head.forEach(function (h) {
@@ -81,16 +88,22 @@
         const tr = document.createElement('tr');
         row.forEach(function (cell) {
           const td = document.createElement('td');
-          td.textContent = cell;   // textContent keeps it safe
+          td.textContent = cell;
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
-
+      
       document.getElementById('count').textContent = body.length + ' response(s)';
-    } catch (err) {
-      msg.textContent = 'Network error.';
-    }
+    };
+
+    script.onerror = function() {
+      msg.textContent = 'Network error. Check deployment.';
+      document.body.removeChild(script);
+      delete window[callbackName];
+    };
+
+    document.body.appendChild(script);
   }
 
   document.getElementById('load').addEventListener('click', load);
