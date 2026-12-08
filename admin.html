@@ -43,6 +43,9 @@
 
 <script>
 (function () {
+  // ⚠️ REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT /EXEC URL ⚠️
+  const GOOGLE_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
   const pw = document.getElementById('password');
   const msg = document.getElementById('msg');
   const results = document.getElementById('results');
@@ -50,7 +53,7 @@
   async function load() {
     msg.textContent = 'Loading…';
     try {
-      const res = await fetch('/.netlify/functions/responses?password=' + encodeURIComponent(pw.value));
+      const res = await fetch(GOOGLE_URL + '?password=' + encodeURIComponent(pw.value));
       const out = await res.json();
       if (!out.ok) {
         msg.textContent = 'Wrong password or an error occurred.';
