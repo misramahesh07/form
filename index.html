@@ -31,16 +31,36 @@
     .title-wrap {
       display: flex;
       align-items: center;
-      gap: 16px; /* Slightly larger gap to balance the bigger logo */
+      gap: 16px;
     }
     .fun-logo {
-      height: 80px; /* Doubled from 40px */
+      height: 80px; 
       width: auto;
+    }
+    .text-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 80px; /* Forces the text block to match the logo height */
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.4rem; /* Increased slightly to balance the 80px logo */
+      font-weight: 700;
+      line-height: 1;
     }
     .brand h2 {
       margin: 4px 0 0;
-      font-size: 0.95rem; /* A bit smaller than h1 */
+      font-size: 0.7rem; /* Exactly half of h1 */
       font-weight: 700;
+      line-height: 1;
+    }
+    .brand .sub-heading {
+      margin: 4px 0 0;
+      font-size: 0.6rem; /* Smaller than h2 */
+      font-weight: 400; /* Not bold */
+      color: var(--muted);
+      line-height: 1;
     }
   }
   .brand h1{ margin:0; font-size:clamp(1rem,2.6vw,1.1rem); font-weight:700; }
