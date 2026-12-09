@@ -30,8 +30,18 @@
     background-attachment: fixed;    display:flex; flex-direction:column;
     padding:20px clamp(14px,4vw,40px);
   }
-  .brand{ text-align:left; }
-    .title-wrap {
+  .brand{ 
+    text-align: left; 
+    background-color: #1a365d; /* Same dark blue as the footer */
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #ffffff; /* Makes the H1 and H2 white */
+  }
+  /* Override the sub-heading color so it's visible on the dark background */
+  .brand .sub-heading {
+    color: #cbd5e1 !important; /* Light gray so it's not too bright */
+  }    .title-wrap {
       display: flex;
       align-items: center;
       gap: 16px;
