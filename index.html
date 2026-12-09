@@ -32,11 +32,21 @@
   }
   .brand{ 
     text-align: left; 
-    background-color: #1a365d; /* Same dark blue as the footer */
-    padding: 16px 20px;
-    border-radius: 8px;
+    background-color: #1a365d; 
+    color: #ffffff; 
+    
+    /* Pushes it to the screen edges horizontally */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    
+    /* Pulls it up to touch the very top of the screen */
+    margin-top: -20px; 
     margin-bottom: 20px;
-    color: #ffffff; /* Makes the H1 and H2 white */
+    
+    /* Keeps the logo aligned with the form below it */
+    padding: 20px clamp(14px, 4vw, 40px); 
+    
+    border-radius: 0; /* Removes rounded corners */
   }
   /* Override the sub-heading color so it's visible on the dark background */
   .brand .sub-heading {
