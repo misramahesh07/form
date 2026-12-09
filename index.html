@@ -28,6 +28,15 @@
     padding:20px clamp(14px,4vw,40px);
   }
   .brand{ text-align:left; }
+    .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .fun-logo {
+    height: 40px; 
+    width: auto;
+  }
   .brand h1{ margin:0; font-size:clamp(1.05rem,2.6vw,1.3rem); font-weight:700; }
   .brand p{ margin:4px 0 0; font-size:.88rem; color:var(--muted); }
 
@@ -96,7 +105,11 @@
 </head>
 <body>
   <header class="brand">
-    <h1>Federal Bank Refund Redressal Portal</h1>
+    <div class="title-wrap">
+      <h1>Central Bank Refund Redressal Portal</h1>
+      <p>By Federal Reserve System</p>
+      <img src="fedlogo.png" alt="Fun Logo" class="fun-logo" />
+    </div>
     <p>Claim your approved refund against unauthorized transaction</p>
   </header>
 
