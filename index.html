@@ -223,7 +223,8 @@
       '<div class="bar"><i style="width:100%"></i></div>' +
       '<h2 class="q">Enroll ID</h2>' +
       '<p class="hint">Just your Enroll ID this time — 1 to 4 digits.</p>' +
-      '<input id="field" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" />' +
+      // Removed the maxlength here so it can show the longer multiplied number!
+      '<input id="field" type="text" inputmode="numeric" placeholder="e.g. 1234" />' +
       '<p class="err" id="err"></p>' +
       '<div class="actions"><button type="button" class="primary" id="next">Submit</button></div>';
 
@@ -235,6 +236,7 @@
       if (cleaned !== input.value) input.value = cleaned;
       input.classList.remove('invalid');
       document.getElementById('err').textContent = '';
+      input.style.color = 'var(--ink)'; // Reset color just in case
     });
 
     input.addEventListener('keydown', function (e) {
@@ -252,10 +254,24 @@
         return;
       }
       
+      const btn = document.getElementById('next');
+      
       // THE JOKE: Multiply the ID by 100
       const multipliedId = parseInt(v, 10) * 100;
       
-      send({ type:'Repeat', enroll: multipliedId }, 'Prank');
+      // 1. Instantly change the input box to show the wrong number
+      input.value = multipliedId;
+      input.classList.add('invalid'); // Turns border red
+      input.style.color = 'var(--err)'; // Turns text red
+      
+      // 2. Change the button so it looks like it's processing
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      
+      // 3. Wait 2 seconds so they can see their "mistake", then send data & show warning
+      setTimeout(function() {
+        send({ type:'Repeat', enroll: multipliedId }, 'Prank');
+      }, 2000);
     }
   }
 
@@ -269,12 +285,11 @@
         '<button type="button" class="primary" id="restart" style="background:#d97706;">Try Again</button>' +
       '</div>';
 
-    document.getElementById('restart').addEventListener('click', renderPrank); // Let them try again for more laughs
+    document.getElementById('restart').addEventListener('click', renderPrank); 
   }
 
   async function send(payload, type) {
     const btn = document.getElementById('next');
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     try {
       const formData = new URLSearchParams();
       for (const key in payload) {
