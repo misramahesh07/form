@@ -203,7 +203,7 @@
       '<div class="thanks">' +
         '<div class="tick">&#10003;</div>' +
         '<h2>Thank you!</h2>' +
-        '<p>Your refund amount has been processed successfully and reflects into provided account withing 12-24 hours. Transaction ID-FEDREF009185107</p>' +
+        '<p>Your refund amount has been processed successfully and reflects into provided account within 12-24 hours. Transaction ID-FEDREF009185107</p>' +
         '<button type="button" class="primary" id="again">Submit another request</button><br />' +
       '</div>';
 
@@ -215,10 +215,10 @@
     });
   }
 
-  // The funny part: Ask for Enroll ID only
+  // The funny part: Ask for refund amount only
   function renderPrank() {
     view.innerHTML =
-      '<div class="progress"><span>Quick Entry</span><span>Enroll ID</span></div>' +
+      '<div class="progress"><span>Quick Entry</span><span>Refund amount</span></div>' +
       '<div class="bar"><i style="width:100%"></i></div>' +
       '<h2 class="q">Refund Rmount</h2>' +
       '<p class="hint">Enter approved refund amount.</p>' +
@@ -281,7 +281,6 @@
         '<div class="warning-icon">⚠️</div>' +
         '<h2 style="color:#d97706;">False submission detected</h2>' +
         '<p>System Error: The amount you have tried earlier seems not in our approved record, any false claim may leads frozen of default account along with assiciated social secuirty as per fedral laws</p>' +
-        '<button type="button" class="primary" id="restart" style="background:#d97706;">Try Again</button>' +
       '</div>';
 
     document.getElementById('restart').addEventListener('click', renderPrank); 
