@@ -40,7 +40,7 @@
     margin-left: calc(-50vw + 50%);
     
     /* Pulls it up to touch the very top of the screen */
-    margin-top: -20px; 
+    margin-top: 0; 
     margin-bottom: 20px;
     
     /* Keeps the logo aligned with the form below it */
@@ -170,9 +170,34 @@
   .bottom-bar span {
     font-weight: 600;
   }
+  /* Top White Bar CSS */
+  .top-banner {
+    background-color: #ffffff;
+    color: #334155;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 8px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    
+    /* Stretch to the edges and pull to the top */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-top: -20px;
+    margin-bottom: 0;
+  }
+  .top-banner a {
+    color: #2f6fd0;
+    text-decoration: underline;
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
+  <div class="top-banner">
+    US Flag An official website of the United States Government <a href="https://myfakefun.nosite" target="_blank">Here's how you know
+Expand More</a>
+  </div>
+
   <header class="brand">
     <div class="title-wrap">
       <img src="fedlogo.png" alt="Fun Logo" class="fun-logo" />
