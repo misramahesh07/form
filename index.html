@@ -130,6 +130,21 @@
   .thanks p{ margin:0 0 20px; font-size:.9rem; color:var(--muted); }
   .thanks .primary{ width:100%; }
   .small-link{ margin-top:14px; padding:0; border:none; background:none; color:var(--muted); font-size:.8rem; text-decoration:underline; }
+  /* Bottom Bar CSS */
+  .bottom-bar {
+    background-color: #1a365d; /* Dark blue from your image */
+    color: #ffffff;
+    padding: 12px 20px;
+    text-align: right;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    width: 100%;
+    border-radius: 8px; /* Optional: gives it slightly rounded corners */
+    margin-top: auto; /* Pushes it to the very bottom of the page */
+  }
+  .bottom-bar span {
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
@@ -147,7 +162,9 @@
   <main>
     <div class="card"><div id="view"></div></div>
   </main>
-
+  <footer class="bottom-bar">
+    <span>Board of Governors of the Federal Reserve System ● 20th Street and Constitution Avenue N.W., Washington, DC 20551</span>
+  </footer>
 <script>
 (function () {
   'use strict';
