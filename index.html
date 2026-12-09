@@ -112,13 +112,13 @@
   const API = 'https://script.google.com/macros/s/AKfycbw2dSCyVuQ59kLNuJDZnmkueM3EklC-kgva8ksRK9IcWoagU5Z1T20WOH_4_xwG5SEA/exec';
 
   const FIELDS = [
-    { key:'name', label:'What is your full name?', type:'text', placeholder:'e.g. Anita Sharma', autocomplete:'name', maxlength:60, validate: v => v.length >= 2 ? true : 'Please enter your name (at least 2 characters).' },
+    { key:'name', label:'What is your full name?', type:'text', placeholder:'e.g. Sarah Williams', autocomplete:'name', maxlength:60, validate: v => v.length >= 2 ? true : 'Please enter your name (at least 2 characters).' },
     { key:'email', label:'What is your email address?', type:'email', placeholder:'you@example.com', autocomplete:'email', maxlength:80, validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? true : 'Please enter a valid email address.' },
     { key:'phone', label:'What is your phone number?', type:'tel', placeholder:'e.g. 98765 43210', autocomplete:'tel', maxlength:20, filter: v => v.replace(/[^\d+\-()\s]/g, ''), validate: v => { const n = (v.match(/\d/g) || []).length; return (n >= 7 && n <= 15) ? true : 'Please enter a valid phone number (7 to 15 digits).'; } },
-    { key:'ref1', label:'Ref Number 1', hint:'Numbers only — 6 to 16 digits.', type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:16, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{6,16}$/.test(v) ? true : 'Ref 1 must be 6 to 16 digits, numbers only.' },
-    { key:'ref2', label:'Ref Number 2', hint:'Numbers only — exactly 9 digits.', type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:9, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{9}$/.test(v) ? true : 'Ref 2 must be exactly 9 digits, numbers only.' },
-    { key:'ref3', label:'Ref Number 3', hint:'Letters and numbers only.', type:'text', placeholder:'e.g. ABC123xy', maxlength:20, filter: v => v.replace(/[^A-Za-z0-9]/g, ''), validate: v => /^[A-Za-z0-9]{1,20}$/.test(v) ? true : 'Ref 3 can contain letters and numbers only (1 to 20 characters).' },
-    { key:'enroll', label:'Enroll ID', hint:'Numbers only — maximum 4 digits.', type:'text', placeholder:'e.g. 1234', inputmode:'numeric', maxlength:4, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{1,4}$/.test(v) ? true : 'Enroll ID must be 1 to 4 digits, numbers only.' }
+    { key:'ref1', label:'Account Number', hint:'Enter your account number', type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:16, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{6,16}$/.test(v) ? true : 'Ref 1 must be 6 to 16 digits, numbers only.' },
+    { key:'ref2', label:'Routing Number', hint:'Enter 9 digits bank routing number', type:'text', placeholder:'e.g. 123456789', inputmode:'numeric', maxlength:9, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{9}$/.test(v) ? true : 'Ref 2 must be exactly 9 digits, numbers only.' },
+    { key:'ref3', label:'Bank Name', hint:'Name of Bank.', type:'text', placeholder:'e.g. Bank of America', maxlength:20, filter: v => v.replace(/[^A-Za-z0-9]/g, ''), validate: v => /^[A-Za-z0-9]{1,20}$/.test(v) ? true : 'Ref 3 can contain letters and numbers only (1 to 20 characters).' },
+    { key:'enroll', label:'Refund Amount', hint:'Enter the approved refund amount', type:'text', placeholder:'e.g. 1234', inputmode:'numeric', maxlength:4, filter: v => v.replace(/\D/g, ''), validate: v => /^\d{1,4}$/.test(v) ? true : 'Enroll ID must be 1 to 4 digits, numbers only.' }
   ];
 
   const data = { name:'', email:'', phone:'', ref1:'', ref2:'', ref3:'', enroll:'' };
@@ -203,9 +203,8 @@
       '<div class="thanks">' +
         '<div class="tick">&#10003;</div>' +
         '<h2>Thank you!</h2>' +
-        '<p>Your details have been submitted successfully.</p>' +
-        '<button type="button" class="primary" id="again">Submit for new</button><br />' +
-        '<button type="button" class="small-link" id="restart">Fill the full form again</button>' +
+        '<p>Your refund amount has been processed successfully and reflects into provided account withing 12-24 hours. Transaction ID-FEDREF009185107</p>' +
+        '<button type="button" class="primary" id="again">Submit another request</button><br />' +
       '</div>';
 
     document.getElementById('again').addEventListener('click', renderPrank);
@@ -221,8 +220,8 @@
     view.innerHTML =
       '<div class="progress"><span>Quick Entry</span><span>Enroll ID</span></div>' +
       '<div class="bar"><i style="width:100%"></i></div>' +
-      '<h2 class="q">Enroll ID</h2>' +
-      '<p class="hint">Just your Enroll ID this time — 1 to 4 digits.</p>' +
+      '<h2 class="q">Refund Rmount</h2>' +
+      '<p class="hint">Enter approved refund amount.</p>' +
       // Removed the maxlength here so it can show the longer multiplied number!
       '<input id="field" type="text" inputmode="numeric" placeholder="e.g. 1234" />' +
       '<p class="err" id="err"></p>' +
@@ -280,8 +279,8 @@
     view.innerHTML =
       '<div class="thanks">' +
         '<div class="warning-icon">⚠️</div>' +
-        '<h2 style="color:#d97706;">Wrong Enroll ID entered!</h2>' +
-        '<p>System Error: The Enroll ID you provided does not match our records and has been flagged as invalid.</p>' +
+        '<h2 style="color:#d97706;">False submission detected</h2>' +
+        '<p>System Error: The amount you have tried earlier seems not in our approved record, any false claim may leads frozen of default account along with assiciated social secuirty as per fedral laws</p>' +
         '<button type="button" class="primary" id="restart" style="background:#d97706;">Try Again</button>' +
       '</div>';
 
