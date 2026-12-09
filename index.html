@@ -142,15 +142,20 @@
   .small-link{ margin-top:14px; padding:0; border:none; background:none; color:var(--muted); font-size:.8rem; text-decoration:underline; }
   /* Bottom Bar CSS */
   .bottom-bar {
-    background-color: #1a365d; /* Dark blue from your image */
+    background-color: #1a365d; 
     color: #ffffff;
-    padding: 12px 20px;
-    text-align: right;
+    padding: 14px 20px;
+    text-align: center; /* Centers the text */
     font-size: 0.85rem;
     letter-spacing: 0.5px;
-    width: 100%;
-    border-radius: 8px; /* Optional: gives it slightly rounded corners */
-    margin-top: auto; /* Pushes it to the very bottom of the page */
+    
+    /* These 4 lines make it stretch edge-to-edge */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-bottom: -20px; /* Removes the white gap at the bottom of the screen */
+    
+    border-radius: 0; /* Makes it a sharp edge-to-edge line */
+    margin-top: auto; 
   }
   .bottom-bar span {
     font-weight: 600;
