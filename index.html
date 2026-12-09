@@ -29,13 +29,19 @@
   }
   .brand{ text-align:left; }
     .title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .fun-logo {
-    height: 40px; 
-    width: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px; /* Slightly larger gap to balance the bigger logo */
+    }
+    .fun-logo {
+      height: 80px; /* Doubled from 40px */
+      width: auto;
+    }
+    .brand h2 {
+      margin: 4px 0 0;
+      font-size: 0.95rem; /* A bit smaller than h1 */
+      font-weight: 700;
+    }
   }
   .brand h1{ margin:0; font-size:clamp(1.05rem,2.6vw,1.3rem); font-weight:700; }
   .brand p{ margin:4px 0 0; font-size:.88rem; color:var(--muted); }
@@ -106,9 +112,11 @@
 <body>
   <header class="brand">
     <div class="title-wrap">
-      <img src="fedlogo.png" alt="Fun Logo" class="fun-logo" />
-      <h1>Central Bank Refund Redressal Portal</h1>
-      <h2>By Federal Reserve System</h2>
+      <img src="logofun.png" alt="Fun Logo" class="fun-logo" />
+      <div>
+        <h1>Central Bank Refund Redressal Portal</h1>
+        <h2>By Federal Reserve System</h2>
+      </div>
     </div>
     <p>Claim your approved refund against unauthorized transaction</p>
   </header>
